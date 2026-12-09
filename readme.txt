@@ -14,9 +14,7 @@ Features:
 * Require members to provide a reason for leaving before they can cancel their membership.
 
 Simply activate the plugin and a new checkout page template will be used, requiring your users to enter a reason, before they can cancel their membership.
-The reason will be added to the emails sent to both the user and administrator.
-
-The reason is added automatically to the default cancellation emails. If you have edited your cancellation email templates, add the `{{ reason }}` variable (or the older `!!reason!!`) where you want the reason to appear.
+The reason is added automatically to the default cancellation emails sent to the member and administrator. If you have customized or translated your cancellation emails, add the `{{ reason }}` variable (or the older `!!reason!!`) where you want the reason to appear.
 
 == Installation ==
 
