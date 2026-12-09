@@ -90,6 +90,11 @@ function pmpror4c_email_body( $body, $email ) {
 	}
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
+	// Prefer the reason in the email data so the Reason line matches {{ reason }}.
+	if ( ! empty( $email->data['reason'] ) && is_string( $email->data['reason'] ) ) {
+		$reason = $email->data['reason'];
+	}
+
 	// Replace in standard templates.
 	if ( $email->template == 'cancel' || $email->template == 'cancel_admin' || $email->template == 'cancel_on_next_payment_date' || $email->template == 'cancel_on_next_payment_date_admin' ) {
 		$body = str_replace( 'has been cancelled.</p>', 'has been cancelled.</p><p>Reason: ' . $reason . '</p>', $body );
