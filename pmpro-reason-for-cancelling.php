@@ -3,7 +3,7 @@
  * Plugin Name: Paid Memberships Pro - Reason For Cancelling Add On
  * Plugin URI: https://www.paidmembershipspro.com/add-ons/pmpro-reason-cancelling/
  * Description: Adds a field to specify a reason for cancelling to the cancel page.
- * Version: 1.2.2
+ * Version: 1.2.3
  * Author: Paid Memberships Pro
  * Author URI: https://www.paidmembershipspro.com
  * Text Domain: pmpro-reason-for-cancelling
@@ -110,7 +110,7 @@ add_action( 'pmpro_email_body', 'pmpror4c_email_body', 10, 2 );
 /**
  * Add the reason to the cancellation email data so that {{ reason }} works in email templates.
  *
- * @since TBD
+ * @since 1.2.3
  *
  * @param array      $data  The email data.
  * @param PMProEmail $email The email object.
