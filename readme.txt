@@ -16,6 +16,8 @@ Features:
 Simply activate the plugin and a new checkout page template will be used, requiring your users to enter a reason, before they can cancel their membership.
 The reason will be added to the emails sent to both the user and administrator.
 
+The reason is added automatically to the default cancellation emails. If you have edited your cancellation email templates, add the `{{ reason }}` variable (or the older `!!reason!!`) where you want the reason to appear.
+
 == Installation ==
 
 1. Upload the `pmpro-reason-for-cancelling` directory to the `/wp-content/plugins/` directory of your site.
