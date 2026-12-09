@@ -90,6 +90,11 @@ function pmpror4c_email_body( $body, $email ) {
 	}
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
+	// Prefer the reason in the email data so the Reason line matches {{ reason }}.
+	if ( ! empty( $email->data['reason'] ) && is_string( $email->data['reason'] ) ) {
+		$reason = $email->data['reason'];
+	}
+
 	// Replace in standard templates.
 	if ( $email->template == 'cancel' || $email->template == 'cancel_admin' || $email->template == 'cancel_on_next_payment_date' || $email->template == 'cancel_on_next_payment_date_admin' ) {
 		$body = str_replace( 'has been cancelled.</p>', 'has been cancelled.</p><p>Reason: ' . $reason . '</p>', $body );
@@ -101,6 +106,36 @@ function pmpror4c_email_body( $body, $email ) {
 	return $body;
 }
 add_action( 'pmpro_email_body', 'pmpror4c_email_body', 10, 2 );
+
+/**
+ * Add the reason to the cancellation email data so that {{ reason }} works in email templates.
+ *
+ * @since TBD
+ *
+ * @param array      $data  The email data.
+ * @param PMProEmail $email The email object.
+ * @return array
+ */
+function pmpror4c_email_data( $data, $email ) {
+	if ( ! is_array( $data ) || isset( $data['reason'] ) ) {
+		return $data;
+	}
+
+	if ( ! in_array( $email->template, array( 'cancel', 'cancel_admin', 'cancel_on_next_payment_date', 'cancel_on_next_payment_date_admin' ), true ) ) {
+		return $data;
+	}
+
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only: only used to build the email data. The cancel request's nonce is verified in PMPro core preheaders/cancel.php.
+	if ( ! empty( $_REQUEST['pmpro_cancel_reason'] ) ) {
+		$data['reason'] = trim( sanitize_text_field( wp_unslash( $_REQUEST['pmpro_cancel_reason'] ) ) );
+	} else {
+		$data['reason'] = __( 'System Cancelled', 'pmpro-reason-for-cancelling' );
+	}
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+	return $data;
+}
+add_filter( 'pmpro_email_data', 'pmpror4c_email_data', 10, 2 );
 
 /**
  * Save the reason to usermeta.
